@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hybrid CPU Scheduling System</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+  <h2>🚀 Hybrid CPU Scheduling System</h2>
+
+  <div class="box">
+    <h3>📝 Task Configuration</h3>
+    <textarea id="jsonInput">{
+  "tasks": [
+    { "id": 1, "arrival": 0, "burst": 6, "priority": 3 },
+    { "id": 2, "arrival": 1, "burst": 2, "priority": 1 },
+    { "id": 3, "arrival": 2, "burst": 3, "priority": 2 },
+    { "id": 4, "arrival": 3, "burst": 5, "priority": 3 }
+  ],
+  "cpu_load": 65
+}</textarea>
+    
+    <div class="algorithm-selector">
+      <label for="compareAlgo">📊 Compare Hybrid with:</label>
+      <select id="compareAlgo">
+        <option value="FCFS">FCFS (First Come First Serve)</option>
+        <option value="SJF">SJF (Shortest Job First)</option>
+        <option value="RR">Round Robin</option>
+        <option value="PRIORITY">Priority Scheduling</option>
+      </select>
+    </div>
+    
+    <br>
+    <button onclick="send()">🚀 Run Scheduler</button>
+  </div>
+
+  <div class="box">
+    <h3>📋 Scheduled Task Execution Order</h3>
+    <table id="outputTable">
+      <thead>
+        <tr>
+          <th>Order</th>
+          <th>Task ID</th>
+          <th>Arrival</th>
+          <th>Burst</th>
+          <th>Priority</th>
+          <th>Start Time</th>
+          <th>End Time</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="box">
+    <h3>📊 Hybrid Performance Summary</h3>
+    <table>
+      <tr><th>Total Completion Time</th><td id="totalTime">-</td></tr>
+      <tr><th>Energy Consumption</th><td id="energy">-</td></tr>
+      <tr><th>CPU Load</th><td id="cpuLoad">-</td></tr>
+      <tr><th>Algorithm Sequence</th><td id="algorithms">-</td></tr>
+    </table>
+  </div>
+
+  <div class="box">
+    <h3>🔄 Performance Comparison</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th id="compAlgoName">Traditional</th>
+          <th>Hybrid (ML-Optimized)</th>
+        </tr>
+      </thead>
+      <tbody id="comparisonTable"></tbody>
+    </table>
+  </div>
+
+  <div class="box">
+    <h3>📈 Performance Charts</h3>
+    <div class="chart-grid">
+      <div class="chart-container">
+        <canvas id="energyChart"></canvas>
+      </div>
+      <div class="chart-container">
+        <canvas id="waitingChart"></canSvas>
+      </div>
+      <div class="chart-container">
+        <canvas id="turnaroundChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="box">
+    <h3>📅 Gantt Chart - Task Timeline</h3>
+    <div id="gantt" class="gantt"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
