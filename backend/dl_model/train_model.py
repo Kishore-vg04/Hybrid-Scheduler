@@ -88,7 +88,7 @@ def train_and_save_model(
     scaler = StandardScaler()
     X_train = scaler.fit_transform(X_train)
     X_test = scaler.transform(X_test)
-
+# ////////
     # Train model
     logger.info("Training MLPClassifier...")
     model = MLPClassifier(
@@ -98,7 +98,8 @@ def train_and_save_model(
         early_stopping=True,
         validation_fraction=0.1,
         n_iter_no_change=50,
-        learning_rate_init=0.001
+        learning_rate_init=0.001,
+        solver='adam'
     )
 
     model.fit(X_train, y_train)
